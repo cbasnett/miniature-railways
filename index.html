@@ -2,13 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Glenbrae" />
     <link rel="icon" href="data:," />
     <title>Miniature Railways · Glenbrae Falls</title>
-    <script type="module" crossorigin src="./assets/index-Y_OOCD-p.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-sxN15LPc.js">
+    <script type="module" crossorigin src="./assets/index-CnSbhjOw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-S8L10phx.js">
     <link rel="modulepreload" crossorigin href="./assets/alignment-DwXDeKMw.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-D9N8Dgvt.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CS8KnN66.css">
   </head>
   <body>
     <main id="view" aria-label="3D railway"></main>
@@ -20,11 +26,16 @@
       <a class="tag" href="./">Falls showcase</a
       ><a class="tag" href="?engineering">Engineering view ↗</a>
     </header>
+    <a id="district" href="?shelf">02 &nbsp; Heather Shelf →</a>
+    <button id="sluice" hidden>Open sluice</button>
     <button id="recall" hidden>Call the collie</button>
+    <div id="display-status" role="status" hidden></div>
     <div id="gallery">
-      <button id="motion">Play</button>
+      <button id="motion">Pause</button>
+      <button id="cinema" aria-pressed="false">Cinematic</button>
       <div id="shots"></div>
       <button
+        aria-label="Hide controls"
         title="Hide controls (H)"
         onclick="document.body.classList.add('clean')"
       >
