@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Glenbrae · The Highlander</title>
+    <script type="module" crossorigin src="./assets/index-Y_OOCD-p.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-sxN15LPc.js">
+    <link rel="modulepreload" crossorigin href="./assets/alignment-DwXDeKMw.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-D9N8Dgvt.css">
+  </head>
+  <body>
+    <main id="view" aria-label="3D railway"></main>
+    <header>
+      <div>
+        <small>BRITAIN BY RAIL &nbsp; / &nbsp; 01 &nbsp; HIGHLANDS</small>
+        <h1>Glenbrae</h1>
+      </div>
+      <a class="tag" href="./">Falls showcase</a
+      ><a class="tag" href="?engineering">Engineering view ↗</a>
+    </header>
+    <button id="recall" hidden>Call the collie</button>
+    <div id="gallery">
+      <button id="motion">Play</button>
+      <div id="shots"></div>
+      <button
+        title="Hide controls (H)"
+        onclick="document.body.classList.add('clean')"
+      >
+        ⛶
+      </button>
+    </div>
+    <nav aria-label="Camera"></nav>
+    <section id="diagram" aria-label="Route inspector"></section>
+    <aside>
+      <small>CLASS 73/9 &nbsp; · &nbsp; THE HIGHLANDER</small>
+      <h2></h2>
+      <div id="position"></div>
+    </aside>
+    <footer>
+      <div class="row">
+        <button id="play">Pause</button><button id="reset">Restart</button
+        ><button id="rate">1×</button><output></output>
+        <div class="spacer"></div>
+        <button id="late">Late local</button><button id="cut">Cutaway</button>
+      </div>
+      <div id="profile"></div>
+      <input
+        type="range"
+        aria-label="Journey time"
+        min="0"
+        max="420"
+        step=".1"
+        value="0"
+      />
+      <div class="marks"></div>
+    </footer>
+  </body>
+</html>
