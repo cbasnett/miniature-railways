@@ -1,0 +1,1 @@
+import{c as i}from"./closeup-jD6svVJh.js";import{i as a,w as t,c as e}from"./index-C81M1anR.js";import"./three-B8KCFX_S.js";import"./alignment-DwXDeKMw.js";const p=i(({box:r})=>{for(let o=0;o<17;o++)r(9597+o*9,610,5905,5,32,2,o%2?a:t);for(let o=0;o<65;o++)r(9165,712,5478+o*18,13,2,17,e);for(let o=0;o<16;o++)r(9599+o*9,672,5909,6,4,5,t)});export{p as default};
