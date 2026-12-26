@@ -1,0 +1,1 @@
+import{c as o,a as r,b as i,p as a}from"./closeup-BKbK1ixF.js";import"./three-BOGhdmB7.js";import"./index-D5ZbRECN.js";import"./alignment-DwXDeKMw.js";const f=o(({box:e})=>{r(e,12500,14910,37,24);for(let t=12200;t<15500;t+=240)t!==12680&&(i(e,t,18,15113),a(e,t+48,18,15112));for(let t=0;t<12;t++)a(e,13965+t*275,-13,16350)});export{f as default};
