@@ -10,6 +10,10 @@ The plan is one fictional OO gauge railway exhibition linking **30 districts acr
 
 Glenbrae is the first playable district. Follow the line from the falls down to the harbour or join the Night Mail at [Cairn Moss](https://cbasnett.github.io/miniature-railways/?moss). The first 15 sections have passed scenic review. You can also explore section 16, [Ptarmigan Pass](https://cbasnett.github.io/miniature-railways/?pass), as a work in progress.
 
+### Follow the riverside road
+
+Start in [Pinewood Glen](https://cbasnett.github.io/miniature-railways/?pinewood) and follow the burn beneath the railway bridge. The road now stays in the open on its way down to [Lochside](https://cbasnett.github.io/miniature-railways/?lochside) and [Lockfoot](https://cbasnett.github.io/miniature-railways/?lockfoot). Look for the timber crossing and the turn up to the forestry yard.
+
 ## On the workbench · 29 December 2026
 
 These four studies are still private. The journeys below are planned connections, with no announced opening dates.
