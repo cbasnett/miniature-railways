@@ -8,7 +8,7 @@ The plan is one fictional OO gauge railway exhibition linking **30 districts acr
 
 ## Visit today
 
-Glenbrae is the first playable district. Follow the line from the falls down to the harbour or join the Night Mail at [Cairn Moss](https://cbasnett.github.io/miniature-railways/?moss). The first 15 sections have passed scenic review. You can also explore section 16, [Ptarmigan Pass](https://cbasnett.github.io/miniature-railways/?pass), as a work in progress.
+Glenbrae has sixteen stops. Take the Night Mail to [Cairn Moss](https://cbasnett.github.io/miniature-railways/?moss), then visit [Ptarmigan Pass](https://cbasnett.github.io/miniature-railways/?pass) to watch the train pass beneath the walker and collie on the timber bridge.
 
 ### Follow the riverside road
 
