@@ -8,6 +8,8 @@ The plan is one fictional OO gauge railway exhibition linking **30 districts acr
 
 ## Visit today
 
+**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the eight places, or Cinematic to resume the tour.
+
 **[Western Highlands · The Black Moss](https://cbasnett.github.io/miniature-railways/?blackmoss)** · Watch the local cross the high bank. Choose Bog for the view from the cotton grass and Pools to follow the little drainage channel downhill. Northbound and Southbound replay the train at the bank in all three views.
 
 **[Western Highlands · Lochan na Fèidh](https://cbasnett.github.io/miniature-railways/?lochan)** · Follow the chick as one adult dives and resurfaces. Choose Islets to look across the rushes, Lochan for the mountain skyline or Herd to cross the water to Achnavey Moss. Pause stops the birds and train together.
