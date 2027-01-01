@@ -20,7 +20,7 @@ The plan is one fictional OO gauge railway exhibition linking **30 districts acr
 
 **[Western Highlands · Achnavey Moss](https://cbasnett.github.io/miniature-railways/?achnavey)** is open. Achnavey Moss joined the exhibition on 31 December 2026. Choose 30 on the national map to watch the stag, hind and calf as the two-car local passes the lochan. Northbound and Southbound replay the approach. Select Glenbrae to return. The local runs independently.
 
-Glenbrae has sixteen stops. Take the Night Mail to [Cairn Moss](https://cbasnett.github.io/miniature-railways/?moss), then visit [Ptarmigan Pass](https://cbasnett.github.io/miniature-railways/?pass) to watch the train pass beneath the walker and collie on the timber bridge.
+Glenbrae has seventeen stops. Take the Night Mail to [Cairn Moss](https://cbasnett.github.io/miniature-railways/?moss), then visit [Ptarmigan Pass](https://cbasnett.github.io/miniature-railways/?pass) to watch the train pass beneath the walker and collie on the timber bridge. Follow the train to [Raven Gill Viaduct](https://cbasnett.github.io/miniature-railways/?gill). Choose Walkers’ lookout to join the pair at the fence, or Raven water for a view beneath the long arch.
 
 ### Follow the riverside road
 
