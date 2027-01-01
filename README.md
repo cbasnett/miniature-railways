@@ -8,7 +8,9 @@ The plan is one fictional OO gauge railway exhibition linking **30 districts acr
 
 ## Visit today
 
-**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the nine places, or Cinematic to resume the tour.
+**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the ten places, or Cinematic to resume the tour.
+
+**[Western Highlands · Achnavey Station](https://cbasnett.github.io/miniature-railways/?station)** · Watch the local arrive, then choose Tearoom to see the walker leave the hatch. The train changes ends here. Select Platform for the return journey.
 
 **[Western Highlands · Achnavey Approach](https://cbasnett.github.io/miniature-railways/?notch)** · Watch the local slip between the rock faces. Choose Reveal to look along the straight or Drain to find the old iron grate below the damp seam.
 
@@ -33,7 +35,7 @@ These four studies are still private. The journeys below are planned connections
 | **Dunmorrow** | On the approach to the capital, the sleeper clears Blackwood Moor and a sheepdog brings ten sheep through the gate. | We’re testing the sheep’s route across two squares while we review the station and its approaches. |
 | **Highburn** | Coming from Minsterby, passengers should glimpse an unfinished liner beneath three cranes as the train crosses the Tyne on its way to Highburn Central. | The four-track crossing and the view from the train are under review. |
 | **Rivetcross** | The first steel plates for a new liner cross the Great Rivet Bridge. Down at Port Kilbrannan, the market crowds the pier on launch day. | The Clyde Docks district layout is agreed. Ferry Square is the first local scene under review. |
-| **Western Highlands** | Beyond Glenbrae, a local train crosses Achnavey Moor. Beside the line, a diver slips beneath the lochan and surfaces among the peat islets. | Nine adjoining squares are open from Achnavey Moss to Achnavey Approach. |
+| **Western Highlands** | Beyond Glenbrae, a local train crosses Achnavey Moor. Beside the line, a diver slips beneath the lochan and surfaces among the peat islets. | Ten adjoining squares are open from Achnavey Moss to Achnavey Station. |
 
 ### How the journeys fit together
 
