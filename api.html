@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera API manual · Britain by Rail</title>
+<meta name="description" content="Move the Miniature Railways camera, inspect scenery and capture reproducible PNGs with JavaScript and Playwright.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f0;color:#193834;font:17px/1.6 system-ui,sans-serif}
+header{background:#10342f;color:#fff9e9;border-bottom:5px solid #dea64c}
+.wrap,main{max-width:1120px;margin:auto;padding:2rem 5%}
+.wrap{display:flex;align-items:center;gap:2rem}
+header img{width:36%;border:6px solid #fff9e9;transform:rotate(2deg);box-shadow:0 5px 15px #0005}
+header a{color:#ffce81;font-weight:bold;letter-spacing:.12em;font-size:.8rem}
+h1,h2,h3{line-height:1.15}
+h1,h2{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(2.3rem,5vw,3.7rem);margin:.4em 0}
+h2{font-size:2rem;margin:.3rem 0 1rem}
+h3{margin:1.7rem 0 .6rem;font-size:1.12rem}
+main{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:4%}
+nav{position:sticky;top:1rem;align-self:start;font-size:.94rem}
+nav a{display:block;padding:.45rem 0;border-bottom:1px solid #ced9ce;text-decoration:none}
+a{color:#096052;text-underline-offset:.2em}
+a:hover{text-decoration:underline}
+section{padding:1.5rem 0;border-top:1px solid #bdc9bc}
+section:first-child{border:0;padding-top:0}
+code{font: .92em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#12332f;color:#f6f3de;border-radius:6px;padding:1rem;overflow:auto;font-size:.95rem}
+pre code{overflow-wrap:normal}
+button,.launch{display:inline-block;background:#ffd28a;color:#153834;border:0;border-radius:5px;padding:.65em 1em;font:600 .95rem system-ui;cursor:pointer;text-decoration:none}
+button{background:#dce9dd;font-size:.85rem}
+button:hover,.launch:hover{background:#f4bc66}
+dt{font-weight:bold;color:#075549;margin-top:1rem}
+dd{margin:.25rem 0 .7rem}
+.note{border-left:4px solid #d79e43;background:#f3eddd;padding:1rem}
+@media(max-width:760px){main{display:block}nav{position:static;margin-bottom:2rem}nav a{display:inline-block;margin-right:1rem}header img{display:none}}
+@media print{nav,button,header img,.launch{display:none}main{display:block}pre{white-space:pre-wrap;break-inside:avoid}header,pre{color:black;background:white}}
+</style>
+<header><div class="wrap">
+<div><a href="./">← BRITAIN BY RAIL</a>
+<h1>Camera API manual</h1>
+<p>Choose a viewpoint, follow a train in steps and save a photograph with its exact camera position.</p>
+<a class="launch" href="./?review&amp;steps&amp;at=420&amp;late" target="_blank" rel="noopener">Open review mode ↗</a></div>
+<img src="./postcards/9.jpg" alt="A view of the miniature railway">
+</div></header>
+<main>
+<nav aria-label="Contents">
+<a href="#start">01 · First view</a>
+<a href="#visit">02 · Start a visit</a>
+<a href="#api">03 · API reference</a>
+<a href="#commands">04 · Camera commands</a>
+<a href="#state">05 · Read a frame</a>
+<a href="#recipes">06 · Worked examples</a>
+<a href="#automation">07 · Playwright</a>
+<a href="#errors">08 · Troubleshooting</a>
+</nav>
+<article>
+<section id="start">
+<h2>Your first view</h2>
+<p>The exhibition exposes <code>window.railwayReview</code> inside a review tab. It runs in your browser using the same 3D railway you see on screen. You need JavaScript and WebGL. There is no account, API key or HTTP endpoint.</p>
+<ol>
+<li>Choose <strong>Open review mode</strong> above. The railway opens paused in a new tab.</li>
+<li>In the <strong>railway tab</strong>, open Developer Tools and select Console. On desktop try F12 or ⌥⌘I. Wait for the scenery to appear.</li>
+<li>Run the following JavaScript. Read any code before running it. Each console example stands on its own and uses top-level <code>await</code>.</li>
+</ol>
+<pre><code>{
+  const cam = window.railwayReview
+  if (!cam) throw Error('Wait for review mode to load')
+  console.table(cam.sections)
+  const view = await cam.move({ shot: 'Gatehouse' })
+  console.log(view.mode, view.section, view.railway)
+}</code></pre>
+<p>Look for a table of sections and a view called Gatehouse at railway second 420. The section reference tells you where the camera is aimed. Leave this tab open for the examples below.</p>
+</section>
+<section id="visit">
+<h2>Start a visit</h2>
+<p>Start at <a href="./?review" target="_blank" rel="noopener">Glenbrae Falls</a> or open <a href="./?review&amp;steps&amp;at=420&amp;late" target="_blank" rel="noopener">the late local example</a>. Add options after the question mark, separated by <code>&amp;</code>.</p>
+<dl>
+<dt><code>?review</code></dt><dd>Enables the camera interface. Leave out <code>engineering</code>. The ordinary visitor page and this manual have no camera object.</dd>
+<dt><code>&amp;steps</code></dt><dd>Selects the chapter that opens on Market. Use one chapter flag from a visitor link. The camera catalogue lists the available views for this visit. Separate displays such as the Western Highlands have their own controls.</dd>
+<dt><code>&amp;at=420</code></dt><dd>Start at a railway second from 0 up to, but excluding, 497. Omit for the chapter time. An out-of-range start falls back to the entry time.</dd>
+<dt><code>&amp;late</code></dt><dd>Start with the local train delayed. Omit the flag for normal running. Presence flags work even if you write <code>=false</code>.</dd>
+<dt><code>&amp;weather=Snow&amp;hour=8.5&amp;season=3</code></dt><dd>Try <a href="./?review&amp;steps&amp;at=420&amp;weather=Snow&amp;hour=8.5&amp;season=3" target="_blank" rel="noopener">a winter morning</a>. Weather enables the continuous calendar and expands the start range to 0 ≤ <code>at</code> &lt; 960. Choose Automatic, Clear, Overcast, Mist, Rain or Snow with this capitalisation. Hour ranges from 0 to below 24, default 8. Seasons are 0 spring (default), 1 summer, 2 autumn and 3 winter. Hour and season require weather.</dd>
+</dl>
+<p>Reload the starting URL to reset the visit. A direct start sets the clock without replaying earlier interactions. Keep the URL alongside captures so you can reproduce the initial conditions.</p>
+</section>
+<section id="api">
+<h2>API reference</h2>
+<p>In these signatures, <code>cam</code> means <code>window.railwayReview</code>. Wait for it to exist, then await each move or capture before starting the next. Avoid manual camera and playback controls during a sequence.</p>
+<dl>
+<dt><code>cam.sections</code> → Array</dt><dd>Each entry has a display <code>name</code>, an array of exact <code>shots</code>, the opening shot <code>first</code> and the suggested railway second <code>time</code>. Selecting a shot leaves the clock where it is. Treat the catalogue as read-only.</dd>
+<dt><code>cam.state()</code> → Object</dt><dd>Reads the current pose, clocks and loading status immediately. Use <code>await cam.move()</code> to draw and wait for detail first.</dd>
+<dt><code>await cam.move(command)</code> → Frame</dt><dd>Applies an optional command to the previous view, redraws, waits for nearby scenery and returns the resulting state. No image is encoded.</dd>
+<dt><code>await cam.capture(command)</code> → Frame with <code>png</code></dt><dd>Performs the same operation and adds a PNG data URL for the rendered canvas without the HTML controls. With no arguments it captures the current view. Repeating a relative command applies it twice.</dd>
+<dt><code>cam.inspect([x, y])</code> → Array</dt><dd>Immediately traces a ray through a canvas pixel. Returns up to 12 mesh intersections, nearest first, or an empty array. It does not draw or step time.</dd>
+</dl>
+</section>
+<section id="commands">
+<h2>Camera commands</h2>
+<p>Pass a plain object with any compatible fields below. Use finite numbers. A world point is <code>[east, up, south]</code> in model millimetres. A pixel is <code>[x, y]</code> measured right and down from the top left of the captured image.</p>
+<dl>
+<dt><code>shot</code> · string</dt><dd>Use a case-sensitive shot from the catalogue or Overview, Tour or Approach. Select a shot before relative adjustments to give them a predictable starting point.</dd>
+<dt><code>advance</code> · seconds</dt><dd>Move forward by 0 to 60 elapsed visitor seconds, including fractions. A positive step can only be used alone or with <code>shot</code>. Time advances first. Reframe in a separate call.</dd>
+<dt><code>eye</code> and <code>target</code> · world points</dt><dd>Place the lens and the point it looks at. Omitted points retain their positions. Keep them at least 1 mm apart. Supply both to restore a saved pose.</dd>
+<dt><code>pan</code> · world vector</dt><dd>Translate both points by the same distance. For example, <code>[100, 15, -60]</code> moves east 100 mm, up 15 mm and north 60 mm.</dd>
+<dt><code>center</code> · pixel</dt><dd>Translate the view to centre a point at the current target depth. Nearby objects can shift through parallax. Use separately from eye, target or pan. Both pixel coordinates must be ≥ 0 and strictly below the frame width and height respectively.</dd>
+<dt><code>zoom</code> · positive factor</dt><dd>Divide the eye-to-target distance by this value. A factor of 2 halves the distance, 0.5 doubles it. The lens field of view stays the same.</dd>
+<dt><code>yaw</code> and <code>pitch</code> · degrees</dt><dd>Orbit the target. Positive yaw turns the eye offset from south towards east. Positive pitch raises the eye. Avoid pointing straight up or down. Orbit and zoom adjustments require a resulting radius between 4 and 90,000 mm inclusive.</dd>
+</dl>
+<p class="note">The camera applies the shot first, computes any pixel translation, sets absolute points, orbits and zooms, then translates both points. Adjustments switch to Free mode. Terrain guards can lift the eye above a cutting. Read back the actual pose.</p>
+</section>
+<section id="state">
+<h2>Read a frame</h2>
+<dl>
+<dt>View</dt><dd><code>mode</code> identifies the shot or Free. <code>eye</code> and <code>target</code> are world points. <code>section</code> identifies the square under the target, or is <code>null</code> outside the registered area. An object in the foreground may belong to another square.</dd>
+<dt>Image</dt><dd><code>width</code> and <code>height</code> are canvas pixels. <code>fov</code> is the effective vertical field of view in degrees. For a resized image, multiply each displayed coordinate by the original dimension divided by the displayed dimension and round down.</dd>
+<dt>Time</dt><dd><code>railway</code> and <code>story</code> report separate clocks in seconds. Read both after stepping, especially near a restart. With weather enabled, check <code>calendar</code> and <code>weather</code> too.</dd>
+<dt>Detail</dt><dd><code>pending</code> counts outstanding loads and <code>failed</code> lists failures. A successful move finishes with zero pending and no failures. <code>loading</code> and <code>queued</code> give additional loading information.</dd>
+<dt>Diagnostics</dt><dd>Depending on the build and options you may see <code>harbour</code>, <code>valley</code>, <code>moss</code>, <code>night</code>, <code>service</code>, <code>valleyService</code>, <code>nightService</code>, <code>terrain</code>, <code>graphics</code>, <code>memory</code>, <code>transitions</code> and <code>warmStats</code>. These describe scenery, train services and renderer activity. Avoid relying on their internal layout across releases.</dd>
+</dl>
+</section>
+<section id="recipes">
+<h2>Worked examples</h2>
+<h3>Frame a detail and return to the same spot</h3>
+<pre><code>{
+  const cam = window.railwayReview
+  const home = await cam.move({ shot: 'Gatehouse' })
+  await cam.move({ pan: [100, 15, -60] })
+  const close = await cam.capture({ yaw: 15, pitch: 5, zoom: 1.5 })
+  console.log(close.eye, close.target)
+  console.log(await cam.move({ eye: home.eye, target: home.target }))
+}</code></pre>
+<p>This restores the composition in Free mode. It does not rewind the clocks or resume following a moving target.</p>
+<h3>Find the scenery under a pixel</h3>
+<pre><code>{
+  const cam = window.railwayReview
+  const { width, height } = await cam.move({ shot: 'Market' })
+  const pixel = [Math.floor(width * 0.55), Math.floor(height * 0.6)]
+  const hits = cam.inspect(pixel)
+  console.table(hits)
+  if (hits.length) console.log(hits[0].point, hits[0].section)
+  await cam.move({ center: pixel, zoom: 1.25 })
+}</code></pre>
+<p>Each hit gives the world <code>point</code>, <code>distance</code> from the lens in mm, <code>mesh</code> label, <code>geometry</code> type and <code>section</code> at the hit. Use <code>faceIndex</code> and <code>instanceId</code> when available to distinguish triangles and repeated objects. These identifiers can change between builds. Transparent leaves and shared triangle edges can give extra hits. Check the image alongside the results.</p>
+<h3>Download a photograph</h3>
+<pre><code>{
+  const cam = window.railwayReview
+  const { png, ...info } = await cam.capture({ shot: 'Gatehouse' })
+  const link = document.createElement('a')
+  link.href = png
+  link.download = 'gatehouse-' + info.railway + '.png'
+  link.click()
+  console.log(JSON.stringify(info, null, 2))
+}</code></pre>
+<p>The console prints the metadata without the large image string. Save that text as JSON alongside the photograph.</p>
+<h3>Watch a scene change over ten visitor seconds</h3>
+<p>In a fresh late local example the railway clock reads 420, 422.25 and 424.5. At the default scenic speed, five visitor seconds advance the railway by 2.25 seconds.</p>
+<pre><code>{
+  const cam = window.railwayReview
+  const rows = []
+  for (const advance of [0, 5, 5]) {
+    const { railway, story, section } =
+      await cam.move({ advance, shot: 'Gatehouse' })
+    rows.push({ railway, story, section })
+  }
+  console.table(rows)
+}</code></pre>
+<h3>Compare three chapters at one railway time</h3>
+<pre><code>{
+  const cam = window.railwayReview
+  for (const chapter of cam.sections.slice(0, 3)) {
+    const view = await cam.move({ shot: chapter.first })
+    console.log(chapter.name, view.section, view.railway)
+  }
+}</code></pre>
+<p>Remove <code>.slice(0, 3)</code> to visit every catalogue entry. A single shot per chapter samples the railway and may miss parts of a square.</p>
+</section>
+<section id="automation">
+<h2>Automate a capture with Playwright</h2>
+<p>In a new directory with Node.js and npm installed, run these commands once.</p>
+<pre><code>npm init -y
+npm install playwright
+npx playwright install chromium</code></pre>
+<p>Save this as <code>capture.mjs</code> and run <code>node capture.mjs</code> in that directory. It writes a PNG and a JSON record. Choose a fresh directory or change the names for another run.</p>
+<pre><code>import { chromium } from 'playwright'
+import { writeFile } from 'node:fs/promises'
+
+const url = 'https://cbasnett.github.io/miniature-railways/?review&amp;steps&amp;at=420&amp;late'
+const browser = await chromium.launch({ channel: 'chromium' })
+try {
+  const page = await browser.newPage({
+    viewport: { width: 980, height: 600 }, deviceScaleFactor: 1
+  })
+  page.on('pageerror', error =&gt; console.error(error))
+  await page.goto(url, { waitUntil: 'domcontentloaded' })
+  await page.waitForFunction(() =&gt; window.railwayReview?.state().pending === 0,
+    null, { timeout: 90000 })
+  const command = { shot: 'Gatehouse' }
+  const { png, ...frame } = await page.evaluate(
+    cmd =&gt; window.railwayReview.capture(cmd), command)
+  const image = Buffer.from(png.split(',')[1], 'base64')
+  const record = { url, browser: browser.version(), command, frame }
+  await writeFile('gatehouse.png', image, { flag: 'wx' })
+  await writeFile('gatehouse.json', JSON.stringify(record, null, 2),
+    { flag: 'wx' })
+} finally {
+  await browser.close()
+}</code></pre>
+<p>Run camera calls inside <code>page.evaluate</code> so they execute in the exhibition tab. Keep browser, graphics hardware, viewport, pixel ratio, starting URL and command order consistent for comparisons. Check both poses and clocks before comparing pixels.</p>
+</section>
+<section id="errors">
+<h2>Troubleshooting</h2>
+<dl>
+<dt>Undefined camera or startup timeout</dt><dd>Check the address contains <code>?review</code>, the console belongs to the railway tab and WebGL is available. Look for failed requests or startup errors. An invalid sky, hour or season can prevent startup.</dd>
+<dt>Unknown review shot or camera control</dt><dd>Check spelling and case against <code>window.railwayReview.sections</code> and the command list. Pass only command fields. A returned frame contains extra keys.</dd>
+<dt>Pixel or coordinate error</dt><dd>Use the latest frame size after resizing. Use two numbers for a pixel and three for a world point. Separate <code>center</code> from absolute coordinates and translations.</dd>
+<dt>Camera coincides with target or is outside review range</dt><dd>Return to a named shot, then try a smaller rotation or a zoom closer to 1. Check the distance and angle limits above.</dd>
+<dt>Advance rejected</dt><dd>Split long intervals into steps of at most 60 seconds. Apply camera adjustments afterwards. Reload to go backwards.</dd>
+<dt>Detail failed or timed out</dt><dd>Inspect <code>cam.state()</code> using the camera object and check network errors. The detail wait has a 15-second limit. A rejected operation can already have changed the view or time. Reload and replay from the start before retrying a relative step.</dd>
+<dt>No download or file already exists</dt><dd>Check browser download permissions. The automation example refuses to overwrite either file. Rename existing output before another run.</dd>
+</dl>
+<a href="#start">Back to first view ↑</a> · <a href="./">Return to the exhibition</a>
+</section>
+</article>
+</main>
+<script>
+for (const block of document.querySelectorAll('pre')) {
+  const button = document.createElement('button')
+  button.textContent = 'Copy code'
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(block.textContent)
+      button.textContent = 'Copied'
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(block)
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      button.textContent = 'Selected · copy manually'
+    }
+    setTimeout(() => { button.textContent = 'Copy code' }, 2500)
+  }
+  block.before(button)
+}
+</script>
+</html>
