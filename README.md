@@ -8,7 +8,9 @@ The plan is one fictional OO gauge railway exhibition linking **30 districts acr
 
 ## Visit today
 
-**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the twelve places. Choose Explore to drag the landscape and pinch or scroll to zoom. Return restores your chosen view. Cinematic resumes the tour.
+**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the thirteen places. Choose Explore to drag the landscape and pinch or scroll to zoom. Return restores your chosen view. Cinematic resumes the tour.
+
+**[Western Highlands · Torra Crag](https://cbasnett.github.io/miniature-railways/?crag)** · Follow the bend above the burn. Choose Hop to see a wheatear jump between the stones. The local reverses at Achnavey.
 
 **[Western Highlands · Torra Reach](https://cbasnett.github.io/miniature-railways/?reach)** · Look back across the bridge, then choose Rise to watch a trout feed beside the gravel bank. The local still reverses at Achnavey.
 
@@ -39,7 +41,7 @@ These four studies are still private. The journeys below are planned connections
 | **Dunmorrow** | On the approach to the capital, the sleeper clears Blackwood Moor and a sheepdog brings ten sheep through the gate. | We’re testing the sheep’s route across two squares while we review the station and its approaches. |
 | **Highburn** | Coming from Minsterby, passengers should glimpse an unfinished liner beneath three cranes as the train crosses the Tyne on its way to Highburn Central. | The four-track crossing and the view from the train are under review. |
 | **Rivetcross** | The first steel plates for a new liner cross the Great Rivet Bridge. Down at Port Kilbrannan, the market crowds the pier on launch day. | The Clyde Docks district layout is agreed. Ferry Square is the first local scene under review. |
-| **Western Highlands** | Beyond Glenbrae, a local train crosses Achnavey Moor. Beside the line, a diver slips beneath the lochan and surfaces among the peat islets. | Eleven adjoining squares are open from Achnavey Moss to Torra Bridge. |
+| **Western Highlands** | Beyond Glenbrae, a local train crosses Achnavey Moor. Beside the line, a diver slips beneath the lochan and surfaces among the peat islets. | Thirteen adjoining squares are open from Achnavey Moss to Torra Crag. |
 
 ### How the journeys fit together
 
