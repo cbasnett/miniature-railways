@@ -8,7 +8,9 @@ The plan is one fictional OO gauge railway exhibition linking **30 districts acr
 
 ## Visit today
 
-**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the eleven places. Choose Explore to drag the landscape and pinch or scroll to zoom. Return restores your chosen view. Cinematic resumes the tour.
+**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the twelve places. Choose Explore to drag the landscape and pinch or scroll to zoom. Return restores your chosen view. Cinematic resumes the tour.
+
+**[Western Highlands · Torra Reach](https://cbasnett.github.io/miniature-railways/?reach)** · Look back across the bridge, then choose Rise to watch a trout feed beside the gravel bank. The local still reverses at Achnavey.
 
 **[Western Highlands · Torra Bridge](https://cbasnett.github.io/miniature-railways/?torra)** · Choose Riffle to look along the burn or Dipper to watch the bird from the bank. Trains still reverse at Achnavey Station.
 

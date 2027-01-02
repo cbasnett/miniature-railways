@@ -1,0 +1,1 @@
+import{c as r,a,b as i,p as o}from"./closeup-BDWdyLKK.js";import"./platform-BOpVq7p6.js";import"./models-BzD519n5.js";import"./three-BPRW1I5S.js";import"./graphics-Bm5nSqeT.js";const f=r(({box:e})=>{a(e,12500,14910,37,24);for(let t=12200;t<15500;t+=240)t!==12680&&(i(e,t,18,15113),o(e,t+48,18,15112));for(let t=0;t<12;t++)o(e,13965+t*275,-13,16350)});export{f as default};
