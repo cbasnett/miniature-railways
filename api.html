@@ -78,10 +78,11 @@ dd{margin:.25rem 0 .7rem}
 <p>Start at <a href="./?review" target="_blank" rel="noopener">Glenbrae Falls</a> or open <a href="./?review&amp;steps&amp;at=420&amp;late" target="_blank" rel="noopener">the late local example</a>. Add options after the question mark, separated by <code>&amp;</code>.</p>
 <dl>
 <dt><code>?review</code></dt><dd>Enables the camera interface. Leave out <code>engineering</code>. The ordinary visitor page and this manual have no camera object.</dd>
-<dt><code>&amp;steps</code></dt><dd>Selects the chapter that opens on Market. Use one chapter flag from a visitor link. The camera catalogue lists the available views for this visit. Separate displays such as the Western Highlands have their own controls.</dd>
-<dt><code>&amp;at=420</code></dt><dd>Start at a railway second from 0 up to, but excluding, 497. Omit for the chapter time. An out-of-range start falls back to the entry time.</dd>
-<dt><code>&amp;late</code></dt><dd>Start with the local train delayed. Omit the flag for normal running. Presence flags work even if you write <code>=false</code>.</dd>
-<dt><code>&amp;weather=Snow&amp;hour=8.5&amp;season=3</code></dt><dd>Try <a href="./?review&amp;steps&amp;at=420&amp;weather=Snow&amp;hour=8.5&amp;season=3" target="_blank" rel="noopener">a winter morning</a>. Weather enables the continuous calendar and expands the start range to 0 ≤ <code>at</code> &lt; 960. Choose Automatic, Clear, Overcast, Mist, Rain or Snow with this capitalisation. Hour ranges from 0 to below 24, default 8. Seasons are 0 spring (default), 1 summer, 2 autumn and 3 winter. Hour and season require weather.</dd>
+<dt><code>&amp;steps</code></dt><dd>Selects the chapter that opens on Market. Use one chapter flag from a visitor link. The camera catalogue lists the available views for this visit. Use <strong>Views</strong> in either visitor toolbar to browse the named shots by square.</dd>
+<dt><code>&amp;region=WH</code></dt><dd>Open <a href="./?review&amp;achnavey&amp;at=18.069" target="_blank" rel="noopener">Achnavey Moss</a> in the Western Highlands. A Highland bookmark selects WH automatically unless the name is shared. Use <a href="./?review&amp;region=WH&amp;station">WH 010</a> for Achnavey Station and <a href="./?review&amp;station">GB 012</a> for Glenbrae’s station. The unqualified review page starts in GB.</dd>
+<dt><code>&amp;at=420</code></dt><dd>In Glenbrae, start at a railway second from 0 up to, but excluding, 497. Omit for the chapter time. An out-of-range start falls back to the entry time. In WH the clock runs on the local shuttle period. Use the chapter time or 18.069 for the first example. A switch keeps each region’s own clock.</dd>
+<dt><code>&amp;late</code></dt><dd>Start with the local train delayed. In WH the initial hold lasts 20 seconds. Omit the flag for normal running. Presence flags work even if you write <code>=false</code>.</dd>
+<dt><code>&amp;weather=Snow&amp;hour=8.5&amp;season=3</code></dt><dd>Try <a href="./?review&amp;steps&amp;at=420&amp;weather=Snow&amp;hour=8.5&amp;season=3" target="_blank" rel="noopener">a winter morning</a>. In Glenbrae only, weather enables the continuous calendar and expands the start range to 0 ≤ <code>at</code> &lt; 960. Choose Automatic, Clear, Overcast, Mist, Rain or Snow with this capitalisation. Hour ranges from 0 to below 24, default 8. Seasons are 0 spring (default), 1 summer, 2 autumn and 3 winter. Hour and season require weather.</dd>
 </dl>
 <p>Reload the starting URL to reset the visit. A direct start sets the clock without replaying earlier interactions. Keep the URL alongside captures so you can reproduce the initial conditions.</p>
 </section>
@@ -89,7 +90,10 @@ dd{margin:.25rem 0 .7rem}
 <h2>API reference</h2>
 <p>In these signatures, <code>cam</code> means <code>window.railwayReview</code>. Wait for it to exist, then await each move or capture before starting the next. Avoid manual camera and playback controls during a sequence.</p>
 <dl>
-<dt><code>cam.sections</code> → Array</dt><dd>Each entry has a display <code>name</code>, an array of exact <code>shots</code>, the opening shot <code>first</code> and the suggested railway second <code>time</code>. Selecting a shot leaves the clock where it is. Treat the catalogue as read-only.</dd>
+<dt><code>cam.regions</code> → Array</dt><dd>Lists each region’s <code>id</code> and <code>name</code>. Use GB for Glenbrae or WH for the Western Highlands.</dd>
+<dt><code>await cam.region(id)</code> → Frame</dt><dd>Pauses the outgoing visit, loads or restores the selected region and returns its paused frame. Keep using the same camera object. Read its sections again after switching. Unknown IDs reject the operation.</dd>
+<dt><code>cam.play()</code> and <code>cam.pause()</code></dt><dd>Start or pause live playback in the active region. Read <code>cam.state().paused</code> to check. Moving or capturing pauses playback. For repeatable sequences use <code>advance</code> instead of waiting on a wall clock.</dd>
+<dt><code>cam.sections</code> → Array</dt><dd>Each entry has a stable <code>reference</code>, a display <code>name</code>, an array of exact <code>shots</code>, the opening shot <code>first</code> and the suggested railway second <code>time</code>. Selecting a shot leaves the clock where it is. Treat the catalogue as read-only.</dd>
 <dt><code>cam.state()</code> → Object</dt><dd>Reads the current pose, clocks and loading status immediately. Use <code>await cam.move()</code> to draw and wait for detail first.</dd>
 <dt><code>await cam.move(command)</code> → Frame</dt><dd>Applies an optional command to the previous view, redraws, waits for nearby scenery and returns the resulting state. No image is encoded.</dd>
 <dt><code>await cam.capture(command)</code> → Frame with <code>png</code></dt><dd>Performs the same operation and adds a PNG data URL for the rendered canvas without the HTML controls. With no arguments it captures the current view. Repeating a relative command applies it twice.</dd>
@@ -100,19 +104,21 @@ dd{margin:.25rem 0 .7rem}
 <h2>Camera commands</h2>
 <p>Pass a plain object with any compatible fields below. Use finite numbers. A world point is <code>[east, up, south]</code> in model millimetres. A pixel is <code>[x, y]</code> measured right and down from the top left of the captured image.</p>
 <dl>
-<dt><code>shot</code> · string</dt><dd>Use a case-sensitive shot from the catalogue or Overview, Tour or Approach. Select a shot before relative adjustments to give them a predictable starting point.</dd>
-<dt><code>advance</code> · seconds</dt><dd>Move forward by 0 to 60 elapsed visitor seconds, including fractions. A positive step can only be used alone or with <code>shot</code>. Time advances first. Reframe in a separate call.</dd>
+<dt><code>section</code> · string</dt><dd>Use an exact reference such as <code>WH 001</code> in the active region. This selects the opening shot unless you provide a shot from the same square. Mismatched references and shots are rejected.</dd>
+<dt><code>shot</code> · string</dt><dd>Use a case-sensitive shot from the active catalogue. Glenbrae also accepts Overview, Tour and Approach. Select a shot before relative adjustments to give them a predictable starting point.</dd>
+<dt><code>advance</code> · seconds</dt><dd>Move forward by 0 to 60 elapsed visitor seconds, including fractions. A positive step can only be used alone or with a named shot or section. Time advances first. Reframe in a separate call.</dd>
 <dt><code>eye</code> and <code>target</code> · world points</dt><dd>Place the lens and the point it looks at. Omitted points retain their positions. Keep them at least 1 mm apart. Supply both to restore a saved pose.</dd>
 <dt><code>pan</code> · world vector</dt><dd>Translate both points by the same distance. For example, <code>[100, 15, -60]</code> moves east 100 mm, up 15 mm and north 60 mm.</dd>
 <dt><code>center</code> · pixel</dt><dd>Translate the view to centre a point at the current target depth. Nearby objects can shift through parallax. Use separately from eye, target or pan. Both pixel coordinates must be ≥ 0 and strictly below the frame width and height respectively.</dd>
 <dt><code>zoom</code> · positive factor</dt><dd>Divide the eye-to-target distance by this value. A factor of 2 halves the distance, 0.5 doubles it. The lens field of view stays the same.</dd>
 <dt><code>yaw</code> and <code>pitch</code> · degrees</dt><dd>Orbit the target. Positive yaw turns the eye offset from south towards east. Positive pitch raises the eye. Avoid pointing straight up or down. Orbit and zoom adjustments require a resulting radius between 4 and 90,000 mm inclusive.</dd>
 </dl>
-<p class="note">The camera applies the shot first, computes any pixel translation, sets absolute points, orbits and zooms, then translates both points. Adjustments switch to Free mode. Terrain guards can lift the eye above a cutting. Read back the actual pose.</p>
+<p class="note">The camera applies the shot first, computes any pixel translation, sets absolute points, orbits and zooms, then translates both points. Adjustments switch to Free mode. Glenbrae terrain guards can lift the eye above a cutting. Highland free poses can pass through terrain. Read back the actual pose.</p>
 </section>
 <section id="state">
 <h2>Read a frame</h2>
 <dl>
+<dt>Region</dt><dd><code>region</code> identifies the coordinate system. Both regions use millimetres with separate origins. Always switch to the original region before restoring a pose.</dd>
 <dt>View</dt><dd><code>mode</code> identifies the shot or Free. <code>eye</code> and <code>target</code> are world points. <code>section</code> identifies the square under the target, or is <code>null</code> outside the registered area. An object in the foreground may belong to another square.</dd>
 <dt>Image</dt><dd><code>width</code> and <code>height</code> are canvas pixels. <code>fov</code> is the effective vertical field of view in degrees. For a resized image, multiply each displayed coordinate by the original dimension divided by the displayed dimension and round down.</dd>
 <dt>Time</dt><dd><code>railway</code> and <code>story</code> report separate clocks in seconds. Read both after stepping, especially near a restart. With weather enabled, check <code>calendar</code> and <code>weather</code> too.</dd>
@@ -122,6 +128,24 @@ dd{margin:.25rem 0 .7rem}
 </section>
 <section id="recipes">
 <h2>Worked examples</h2>
+<h3>Photograph the herd and return to Glenbrae</h3>
+<pre><code>{
+  const cam = window.railwayReview
+  console.table(cam.regions)
+  await cam.region('WH')
+  try {
+    console.table(cam.sections)
+    await cam.move({ section: 'WH 001', shot: 'Herd' })
+    const frame = await cam.capture({ zoom: 1.1, pitch: 3 })
+    console.log(frame.region, frame.section, frame.eye)
+    const pixel = [Math.floor(frame.width / 2), Math.floor(frame.height / 2)]
+    console.table(cam.inspect(pixel))
+    await cam.move({ advance: 2 })
+  } finally {
+    await cam.region('GB')
+  }
+}</code></pre>
+<p>In WH a visitor second advances the local clock one second outside a hold. The story clock continues through a hold. The following examples start in Glenbrae.</p>
 <h3>Frame a detail and return to the same spot</h3>
 <pre><code>{
   const cam = window.railwayReview

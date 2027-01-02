@@ -8,7 +8,9 @@ The plan is one fictional OO gauge railway exhibition linking **30 districts acr
 
 ## Visit today
 
-**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the thirteen places. Choose Explore to drag the landscape and pinch or scroll to zoom. Return restores your chosen view. Cinematic resumes the tour.
+Use **Views** in either region to pick a camera by place. The gold button pauses or resumes the railway. Glenbrae keeps Journal, Visits and Surprise me under **Controls**. For scripted visits, open the [shared camera API manual](https://cbasnett.github.io/miniature-railways/api.html).
+
+**[Watch the Western Highlands local](https://cbasnett.github.io/miniature-railways/?achnavey&cinematic&at=0)** · Follow the train out and back, with wildlife views while it reverses. Tap to reveal the controls. Choose Map to visit any of the thirteen places. Choose Explore to drag the landscape and pinch or scroll to zoom. Return restores your chosen view. Cinema resumes the tour.
 
 **[Western Highlands · Torra Crag](https://cbasnett.github.io/miniature-railways/?crag)** · Follow the bend above the burn. Choose Hop to see a wheatear jump between the stones. The local reverses at Achnavey.
 
